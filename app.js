@@ -1,21 +1,19 @@
-// Genera número aleatorio entre 1 y 100
-let numeroSecreto = Math.floor(Math.random() * 100) + 1;
-let intentos = 0;
+// juego de adivinar el numero  
+let secreto = Math.floor(Math.random() * 100) + 1;
 
 function adivinar() {
-    let numeroUsuario = Number(document.getElementById("numeroUsuario").value);
+    let numero = Number(document.getElementById("numero").value);
     let mensaje = document.getElementById("mensaje");
     intentos++;
+    let diferencia = Math.abs(secreto - numero);
 
-    let diferencia = Math.abs(numeroSecreto - numeroUsuario);
-
-    if (numeroUsuario === numeroSecreto) {
-        mensaje.textContent = "¡Correcto! Adivinaste el número en " + intentos + " intentos.";
+    if (numero === secreto) {
+        mensaje.textContent = "¡Correcto! Adivinaste el número.";
     } 
     else if (diferencia <= 5) {
-        mensaje.textContent = "Caliente";
+        mensaje.textContent = "Estas caliente";
     } 
     else {
-        mensaje.textContent = "Frío";
+        mensaje.textContent = "Estas frío";
     }
 }
